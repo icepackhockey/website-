@@ -2189,17 +2189,24 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                                   </div>
                                 </div>
                               ) : isHome ? (
-                                <div className="flex items-center justify-between w-full">
-                                  <span className="text-xs text-[#626262] font-medium">Ticketsauce Gate</span>
-                                  <a
-                                    href={game.ticket_url || "https://icepackhockey.ticketsauce.com/"}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="px-4 py-2 bg-[#e10600] hover:bg-[#c40500] text-white text-xs font-heading tracking-wider uppercase rounded shadow-sm transition"
-                                  >
-                                    BUY TICKETS ↗
-                                  </a>
-                                </div>
+                                game.ticket_url ? (
+                                  <div className="flex items-center justify-between w-full">
+                                    <span className="text-xs text-[#626262] font-medium">Ticketsauce Gate</span>
+                                    <a
+                                      href={game.ticket_url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="px-4 py-2 bg-[#e10600] hover:bg-[#c40500] text-white text-xs font-heading tracking-wider uppercase rounded shadow-sm transition"
+                                    >
+                                      BUY TICKETS ↗
+                                    </a>
+                                  </div>
+                                ) : (
+                                  <div className="flex items-center justify-between w-full text-xs text-gray-500">
+                                    <span>Home Game</span>
+                                    <span className="font-semibold text-gray-600">Tickets TBA</span>
+                                  </div>
+                                )
                               ) : (
                                 <div className="flex items-center justify-between w-full text-xs text-gray-500">
                                   {(game as any).preview_article_id ? (
@@ -2432,27 +2439,35 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                                           Preview →
                                         </button>
                                         {game.ha === "H" ? (
-                                          <a
-                                            href={game.ticket_url || "https://icepackhockey.ticketsauce.com/"}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="px-3.5 py-1.5 bg-[#e10600] hover:bg-[#c40500] text-white text-xs font-heading rounded tracking-wider transition shadow-sm inline-block"
-                                          >
-                                            TICKETS
-                                          </a>
+                                          game.ticket_url ? (
+                                            <a
+                                              href={game.ticket_url}
+                                              target="_blank"
+                                              rel="noopener noreferrer"
+                                              className="px-3.5 py-1.5 bg-[#e10600] hover:bg-[#c40500] text-white text-xs font-heading rounded tracking-wider transition shadow-sm inline-block"
+                                            >
+                                              TICKETS
+                                            </a>
+                                          ) : (
+                                            <span className="text-xs text-gray-400 font-mono">TBA</span>
+                                          )
                                         ) : (
                                           <span className="text-xs text-gray-400 font-mono">Away</span>
                                         )}
                                       </div>
                                     ) : game.ha === "H" ? (
-                                      <a
-                                        href={game.ticket_url || "https://icepackhockey.ticketsauce.com/"}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="px-3.5 py-1.5 bg-[#e10600] hover:bg-[#c40500] text-white text-xs font-heading rounded tracking-wider transition shadow-sm inline-block"
-                                      >
-                                        TICKETS
-                                      </a>
+                                      game.ticket_url ? (
+                                        <a
+                                          href={game.ticket_url}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="px-3.5 py-1.5 bg-[#e10600] hover:bg-[#c40500] text-white text-xs font-heading rounded tracking-wider transition shadow-sm inline-block"
+                                        >
+                                          TICKETS
+                                        </a>
+                                      ) : (
+                                        <span className="text-xs text-gray-400 font-mono">TBA</span>
+                                      )
                                     ) : (
                                       <span className="text-xs text-gray-400 font-mono">Away</span>
                                     )}
@@ -2645,9 +2660,9 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                                       >
                                         {g.result} {(g as any).recap_article_id ? "· Recap →" : ""}
                                       </button>
-                                    ) : g.ha === "H" ? (
+                                    ) : g.ha === "H" && g.ticket_url ? (
                                       <a
-                                        href={g.ticket_url || "https://icepackhockey.ticketsauce.com/"}
+                                        href={g.ticket_url}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="mt-0.5 bg-[#e10600] hover:bg-[#c40500] text-white text-[10px] font-heading text-center py-1 rounded tracking-wider transition shadow-sm"
