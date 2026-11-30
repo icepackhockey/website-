@@ -6,7 +6,7 @@ import Link from "next/link";
 export default function AlertsPage() {
   const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
-  const [consent, setConsent] = useState(true);
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -17,7 +17,7 @@ export default function AlertsPage() {
       return;
     }
     if (!consent) {
-      setErrorMsg("You must check the consent box to receive text alerts.");
+      setErrorMsg("You must check the consent box to confirm your subscription to text alerts.");
       return;
     }
 
@@ -169,16 +169,16 @@ export default function AlertsPage() {
             </form>
           )}
 
-          {/* Existing Donors and Supporters Note */}
+          {/* Program Disclosures and Unsubscribe Instructions */}
           <div className="pt-6 border-t border-neutral-200 space-y-3 text-xs text-neutral-600">
             <h3 className="font-heading text-sm uppercase tracking-wider text-neutral-900 font-bold">
-              Existing Donors &amp; Program Supporters
+              Subscription &amp; Program Details
             </h3>
             <p className="leading-relaxed">
-              If you have already contributed to the 50th Anniversary Annual Fund, purchased season tickets, or provided your mobile number during previous alumni registrations, you are automatically eligible to receive official gameday score alerts. You do not need to submit this form again.
+              All fans, students, alumni, and supporters can subscribe to official NC State Icepack live gameday score alerts using the opt-in form above.
             </p>
             <p className="leading-relaxed">
-              To cancel your subscription at any time, simply reply <strong>STOP</strong> to any message received from <strong>(984) 333-8041</strong>.
+              To unsubscribe at any time, simply reply <strong>STOP</strong> to any text message received from <strong>(984) 333-8041</strong>. Text <strong>HELP</strong> for customer support, or email <a href="mailto:Admin@icepackhockey.com" className="text-[#e10600] underline font-semibold">Admin@icepackhockey.com</a>.
             </p>
           </div>
         </div>

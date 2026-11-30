@@ -6400,7 +6400,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
               Subscribe to Gameday SMS Alerts →
             </a>
             <span className="text-[10px] text-white/50 font-questrial">
-              Existing donors are automatically enrolled. Reply STOP to cancel at any time.
+              Standard message &amp; data rates may apply. Reply STOP to cancel at any time.
             </span>
           </div>
         </div>
