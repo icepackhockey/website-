@@ -2188,7 +2188,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                                     )}
                                   </div>
                                 </div>
-                              ) : isHome ? (
+                              ) : isHome || (game as any).tickets_tba ? (
                                 game.ticket_url ? (
                                   <div className="flex items-center justify-between w-full">
                                     <span className="text-xs text-[#626262] font-medium">Ticketsauce Gate</span>
@@ -2203,7 +2203,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                                   </div>
                                 ) : (
                                   <div className="flex items-center justify-between w-full text-xs text-gray-500">
-                                    <span>Home Game</span>
+                                    <span>{isHome ? "Home Game" : game.ha === "N" ? "Neutral Site" : "Away Game"}</span>
                                     <span className="font-semibold text-gray-600">Tickets TBA</span>
                                   </div>
                                 )
@@ -2438,7 +2438,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                                         >
                                           Preview →
                                         </button>
-                                        {game.ha === "H" ? (
+                                        {game.ha === "H" || (game as any).tickets_tba ? (
                                           game.ticket_url ? (
                                             <a
                                               href={game.ticket_url}
@@ -2455,7 +2455,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                                           <span className="text-xs text-gray-400 font-mono">Away</span>
                                         )}
                                       </div>
-                                    ) : game.ha === "H" ? (
+                                    ) : game.ha === "H" || (game as any).tickets_tba ? (
                                       game.ticket_url ? (
                                         <a
                                           href={game.ticket_url}
@@ -2660,7 +2660,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                                       >
                                         {g.result} {(g as any).recap_article_id ? "· Recap →" : ""}
                                       </button>
-                                    ) : g.ha === "H" && g.ticket_url ? (
+                                    ) : (g.ha === "H" || (g as any).tickets_tba) && g.ticket_url ? (
                                       <a
                                         href={g.ticket_url}
                                         target="_blank"

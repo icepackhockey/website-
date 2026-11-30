@@ -531,6 +531,7 @@
     "result": "",
     "record": "",
     "ticket_url": null,
+    "tickets_tba": true,
     "isoDate": "2027-01-26",
     "isoTime": "19:00",
     "broadcast": "ESPN+",
