@@ -148,7 +148,7 @@ export default function AlertsPage() {
                 </label>
 
                 <div className="text-[11px] text-neutral-500 leading-relaxed pl-7 border-t border-neutral-200 pt-2">
-                  Message &amp; data rates may apply. Message frequency varies by game schedule (typically 2–4 alerts per game day). You can unsubscribe at any time by replying <strong>STOP</strong> to <strong>(984) 333-8041</strong> or text <strong>HELP</strong> for assistance. Mobile information will not be sold, rented, or shared with third parties under any circumstances. Review our{" "}
+                  Message &amp; data rates may apply. Message frequency varies by game schedule (typically 2–5 alerts per game day). You can unsubscribe at any time by replying <strong>STOP</strong> to <strong>(984) 333-8041</strong> or text <strong>HELP</strong> for assistance. Mobile information will not be sold, rented, or shared with third parties under any circumstances. Review our{" "}
                   <Link href="/terms" className="text-[#e10600] underline font-semibold">
                     Terms &amp; Conditions
                   </Link>{" "}
