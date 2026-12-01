@@ -1206,7 +1206,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => {
-                      const article = newsData.find((a) => a.id === 56);
+                      const article = newsData.find((a) => a.id === 1795383202622);
                       if (article) setSelectedArticle(article);
                       setActiveTab("news");
                       window.scrollTo({ top: 0, behavior: "smooth" });

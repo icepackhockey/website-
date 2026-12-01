@@ -420,7 +420,8 @@
     "game_id": 32255,
     "boxscore_url": "https://www.achahockey.org/stats/game-center/32255",
     "preview_article_id": 1795127558761,
-    "is_live": false
+    "is_live": false,
+    "recap_article_id": 1795383202622
   },
   {
     "id": 21,
