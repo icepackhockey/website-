@@ -28,7 +28,12 @@ export default function AlertsPage() {
       const res = await fetch("/api/alerts/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone, name }),
+        body: JSON.stringify({
+          phone,
+          name,
+          consent: true,
+          source_page: "/alerts",
+        }),
       });
 
       if (!res.ok) {
@@ -38,7 +43,7 @@ export default function AlertsPage() {
 
       setStatus("success");
     } catch (err: any) {
-      // Do not show a confirmation unless the subscription was actually accepted
+      // Do not show a confirmation unless the consent record was actually saved
       setStatus("error");
       setErrorMsg(err?.message || "Subscription could not be completed. Please try again.");
     }

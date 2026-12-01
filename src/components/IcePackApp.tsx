@@ -45,6 +45,8 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
   const [alertSubmitted, setAlertSubmitted] = useState<boolean>(false);
   const [alertPhone, setAlertPhone] = useState<string>("");
   const [alertConsent, setAlertConsent] = useState<boolean>(false);
+  const [alertSending, setAlertSending] = useState<boolean>(false);
+  const [alertError, setAlertError] = useState<string>("");
   const [selectedLeadingEdgeIdx, setSelectedLeadingEdgeIdx] = useState<number>(0);
   const [aboutDropdownOpen, setAboutDropdownOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
@@ -1361,10 +1363,28 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                     </div>
                   ) : (
                     <form
-                      onSubmit={(e) => {
+                      onSubmit={async (e) => {
                         e.preventDefault();
-                        if (alertPhone.trim() && alertConsent) {
+                        if (!alertPhone.trim() || !alertConsent || alertSending) return;
+                        setAlertSending(true);
+                        setAlertError("");
+                        try {
+                          const res = await fetch("/api/alerts/subscribe", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                              phone: alertPhone,
+                              consent: true,
+                              source_page: "in-app-gameday-alerts",
+                            }),
+                          });
+                          const data = await res.json().catch(() => ({}));
+                          if (!res.ok) throw new Error(data.error || "Sign-up could not be completed.");
                           setAlertSubmitted(true);
+                        } catch (err: any) {
+                          setAlertError(err?.message || "Sign-up could not be completed. Please try again.");
+                        } finally {
+                          setAlertSending(false);
                         }
                       }}
                       className="flex flex-col gap-3 max-w-md mx-auto"
@@ -1380,12 +1400,17 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                         />
                         <button
                           type="submit"
-                          disabled={!alertConsent}
+                          disabled={!alertConsent || alertSending}
                           className="px-5 py-2.5 bg-[#e10600] hover:bg-[#c40500] disabled:opacity-50 text-white font-heading text-sm uppercase tracking-wider rounded-lg transition shrink-0 cursor-pointer shadow-sm"
                         >
-                          Subscribe Alerts
+                          {alertSending ? "Subscribing..." : "Subscribe Alerts"}
                         </button>
                       </div>
+                      {alertError && (
+                        <div className="p-2.5 bg-red-50 border border-red-300 rounded text-[11px] text-red-800 font-semibold">
+                          {alertError}
+                        </div>
+                      )}
                       <label className="flex items-start gap-2 text-left cursor-pointer">
                         <input
                           type="checkbox"
