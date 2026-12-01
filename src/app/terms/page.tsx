@@ -106,6 +106,7 @@ export default function TermsPage() {
       {/* Footer */}
       <footer className="bg-[#222222] text-white/70 py-6 text-center text-xs font-questrial border-t border-stone-800">
         <p>© 2026 Ice Hockey Club at NC State, Inc. All rights reserved.</p>
+        <p>Mailing Address: 2610 Cates Avenue 4210, Raleigh, NC 27695-7295</p>
       </footer>
     </div>
   );

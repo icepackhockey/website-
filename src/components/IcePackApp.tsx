@@ -6454,6 +6454,8 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
           <div className="flex flex-wrap items-center gap-3">
             <span>© 2026 Ice Hockey Club at NC State, Inc. All rights reserved.</span>
             <span>·</span>
+            <span>Mailing Address: 2610 Cates Avenue 4210, Raleigh, NC 27695-7295</span>
+            <span>·</span>
             <a href="/privacy" className="hover:text-white underline underline-offset-2">Privacy Policy</a>
             <span>·</span>
             <a href="/terms" className="hover:text-white underline underline-offset-2">Terms & Conditions</a>

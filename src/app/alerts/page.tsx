@@ -204,6 +204,9 @@ export default function AlertsPage() {
           <span className="text-neutral-400">
             © 2026 Ice Hockey Club at NC State, Inc. (EIN: 46-4129861). All rights reserved.
           </span>
+          <span className="text-neutral-400">
+            Mailing Address: 2610 Cates Avenue 4210, Raleigh, NC 27695-7295
+          </span>
           <div className="flex gap-4">
             <Link href="/privacy" className="text-neutral-400 hover:text-white underline">
               Privacy Policy
