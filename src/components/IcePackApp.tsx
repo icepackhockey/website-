@@ -3141,6 +3141,11 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                     <div className="flex-1 flex flex-col">
                       <span className="text-xs font-bold text-[#e10600] uppercase tracking-wider">{c.role}</span>
                       <h3 className="font-heading text-2xl text-[#222222] leading-tight mt-0.5">{c.name}</h3>
+                      {(c as any).email && (
+                        <a href={`mailto:${(c as any).email}`} className="font-questrial text-xs text-[#e10600] hover:underline mt-1 break-all">
+                          {(c as any).email}
+                        </a>
+                      )}
                       <p className="font-questrial text-xs text-[#555555] mt-2 leading-relaxed">{c.bio}</p>
                     </div>
                   </div>
@@ -3214,6 +3219,11 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                   <div key={idx} className="bg-white border border-[#e5e5e5] rounded-lg p-6 shadow-sm flex flex-col gap-2">
                     <span className="text-xs font-bold text-[#e10600] uppercase tracking-wider">{b.role}</span>
                     <h3 className="font-heading text-3xl text-[#222222]">{b.name}</h3>
+                    {(b as any).email && (
+                      <a href={`mailto:${(b as any).email}`} className="font-questrial text-sm text-[#e10600] hover:underline break-all">
+                        {(b as any).email}
+                      </a>
+                    )}
                     <p className="font-questrial text-sm text-[#555555] leading-relaxed mt-2">{b.bio}</p>
                   </div>
                 ))}
@@ -5868,6 +5878,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                     jersey: "#28",
                     class: "Senior",
                     major: "Finance",
+                    email: "president@icepackhockey.com",
                     note: "Presides over team meetings, oversees university student government relations, and coordinates club operations.",
                   },
                   {
@@ -5884,6 +5895,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                     jersey: "#26",
                     class: "Sophomore",
                     major: "Communications",
+                    email: "treasurer@icepackhockey.com",
                     note: "Manages player dues, vendor disbursements, banking, and club budget oversight.",
                   },
                   {
@@ -5906,6 +5918,11 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                       <h3 className="font-heading text-2xl text-[#222222] mt-1">
                         {officer.name}
                       </h3>
+                      {(officer as any).email && (
+                        <a href={`mailto:${(officer as any).email}`} className="font-questrial text-xs text-[#e10600] hover:underline break-all block mt-1">
+                          {(officer as any).email}
+                        </a>
+                      )}
                       <div className="text-xs font-semibold text-[#555555] mt-1">
                         {officer.jersey} · {officer.class} · {officer.major}
                       </div>
@@ -5939,11 +5956,11 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                       <div><strong className="text-[#222222]">Federal EIN:</strong> 46-4129861</div>
                       <div><strong className="text-[#222222]">Tax Status:</strong> 501(c)(3) Public Charity</div>
                       <div><strong className="text-[#222222]">Effective Date:</strong> September 19, 2013</div>
-                      <div><strong className="text-[#222222]">Head Coach:</strong> Nagib Ward</div>
-                      <div><strong className="text-[#222222]">General Manager:</strong> Rick Daniel</div>
+                      <div><strong className="text-[#222222]">Head Coach:</strong> Nagib Ward · <a href="mailto:headcoach@icepackhockey.com" className="text-[#e10600] hover:underline">headcoach@icepackhockey.com</a></div>
+                      <div><strong className="text-[#222222]">General Manager:</strong> Rick Daniel · <a href="mailto:gm@icepackhockey.com" className="text-[#e10600] hover:underline">gm@icepackhockey.com</a></div>
                     </div>
                     <div className="p-4 bg-white border border-[#e5e5e5] rounded-lg text-xs space-y-1.5">
-                      <div><strong className="text-[#222222]">Business Dev & Alumni:</strong> Brent Plunkett</div>
+                      <div><strong className="text-[#222222]">Business Dev & Alumni:</strong> Brent Plunkett · <a href="mailto:bizdev@icepackhockey.com" className="text-[#e10600] hover:underline">bizdev@icepackhockey.com</a></div>
                       <div><strong className="text-[#222222]">Home Competition Rink:</strong> Lane Arena @ Wake Competition Center</div>
                       <div><strong className="text-[#222222]">Mailing Address:</strong> 2611 Cates Ave, Room 1000, Raleigh, NC 27695-8111</div>
                     </div>

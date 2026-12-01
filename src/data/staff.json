@@ -4,11 +4,12 @@
       "name": "Nagib Ward",
       "role": "Head Coach",
       "image": "a5d8b1fb1a6dfbcb30106051150cbaf6.jpg",
-      "bio": "Took over as head coach ahead of the 2026\u201327 season. Originally from \u00c9vian-les-Bains, France, he grew up playing in France and Switzerland and came up through the Gen\u00e8ve-Servette program. Played professionally for the Flammes Bleues de Reims, Br\u00fbleurs de Loups of Grenoble, and Pingouins de Morzine-Avoriaz. Holds an MSc in Biochemistry from Northern Michigan and an MBA from Marquette."
+      "bio": "Took over as head coach ahead of the 2026–27 season. Originally from Évian-les-Bains, France, he grew up playing in France and Switzerland and came up through the Genève-Servette program. Played professionally for the Flammes Bleues de Reims, Brûleurs de Loups of Grenoble, and Pingouins de Morzine-Avoriaz. Holds an MSc in Biochemistry from Northern Michigan and an MBA from Marquette.",
+      "email": "headcoach@icepackhockey.com"
     },
     {
       "name": "Eric Mura",
-      "role": "Assistant Coach \u00b7 Defense",
+      "role": "Assistant Coach · Defense",
       "image": "d1d227a5a33348fb8eb482f9ac7808b6.jpg",
       "bio": "Assistant and defensive coach since 2020. Played defense for the Icepack from 2017 to 2019 and was named 2019 ACCHL Tournament MVP. Master of Architecture from NC State."
     },
@@ -35,12 +36,14 @@
     {
       "role": "General Manager",
       "name": "Rick Daniel",
-      "bio": "Took over as General Manager ahead of the 2026\u201327 season, bringing years of business leadership from CAHA and NC State Poole College of Management."
+      "bio": "Took over as General Manager ahead of the 2026–27 season, bringing years of business leadership from CAHA and NC State Poole College of Management.",
+      "email": "gm@icepackhockey.com"
     },
     {
       "role": "Business Development & Alumni Relations",
       "name": "Brent Plunkett",
-      "bio": "Played for the Icepack from 1998 to 2001. CEO of Charter Wealth Management, longtime donor, and member of the Advisory Board."
+      "bio": "Played for the Icepack from 1998 to 2001. CEO of Charter Wealth Management, longtime donor, and member of the Advisory Board.",
+      "email": "bizdev@icepackhockey.com"
     }
   ],
   "media_staff": [
