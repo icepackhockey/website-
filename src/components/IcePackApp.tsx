@@ -44,6 +44,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
   const [gameCenterTab, setGameCenterTab] = useState<string>("scoring"); // "scoring" | "penalties" | "alerts"
   const [alertSubmitted, setAlertSubmitted] = useState<boolean>(false);
   const [alertPhone, setAlertPhone] = useState<string>("");
+  const [alertConsent, setAlertConsent] = useState<boolean>(false);
   const [selectedLeadingEdgeIdx, setSelectedLeadingEdgeIdx] = useState<number>(0);
   const [aboutDropdownOpen, setAboutDropdownOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
@@ -1362,26 +1363,45 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                     <form
                       onSubmit={(e) => {
                         e.preventDefault();
-                        if (alertPhone.trim()) {
+                        if (alertPhone.trim() && alertConsent) {
                           setAlertSubmitted(true);
                         }
                       }}
-                      className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto"
+                      className="flex flex-col gap-3 max-w-md mx-auto"
                     >
-                      <input
-                        type="text"
-                        value={alertPhone}
-                        onChange={(e) => setAlertPhone(e.target.value)}
-                        placeholder="Enter mobile number or email"
-                        className="px-4 py-2.5 rounded-lg bg-white border border-stone-300 text-stone-900 placeholder-stone-400 text-xs flex-1 focus:outline-none focus:border-[#e10600] shadow-xs"
-                        required
-                      />
-                      <button
-                        type="submit"
-                        className="px-5 py-2.5 bg-[#e10600] hover:bg-[#c40500] text-white font-heading text-sm uppercase tracking-wider rounded-lg transition shrink-0 cursor-pointer shadow-sm"
-                      >
-                        Subscribe Alerts
-                      </button>
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <input
+                          type="tel"
+                          value={alertPhone}
+                          onChange={(e) => setAlertPhone(e.target.value)}
+                          placeholder="Enter mobile number"
+                          className="px-4 py-2.5 rounded-lg bg-white border border-stone-300 text-stone-900 placeholder-stone-400 text-xs flex-1 focus:outline-none focus:border-[#e10600] shadow-xs"
+                          required
+                        />
+                        <button
+                          type="submit"
+                          disabled={!alertConsent}
+                          className="px-5 py-2.5 bg-[#e10600] hover:bg-[#c40500] disabled:opacity-50 text-white font-heading text-sm uppercase tracking-wider rounded-lg transition shrink-0 cursor-pointer shadow-sm"
+                        >
+                          Subscribe Alerts
+                        </button>
+                      </div>
+                      <label className="flex items-start gap-2 text-left cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={alertConsent}
+                          onChange={(e) => setAlertConsent(e.target.checked)}
+                          className="mt-0.5 h-4 w-4 rounded border-stone-300 text-[#e10600] focus:ring-[#e10600]"
+                        />
+                        <span className="text-[11px] text-stone-600 leading-relaxed">
+                          I agree to receive automated SMS gameday score alerts and club notifications from the Ice Hockey Club at NC State, Inc. Consent is not a condition of any purchase, ticket, or donation. Message &amp; data rates may apply. Reply STOP to cancel, HELP for help. See{" "}
+                          <a href="/terms" className="underline text-[#e10600]">Terms</a> and{" "}
+                          <a href="/privacy" className="underline text-[#e10600]">Privacy Policy</a>.
+                        </span>
+                      </label>
+                      <span className="text-[11px] text-stone-500 font-questrial">
+                        Not interested in text alerts? Simply leave this unchecked and continue using the site.
+                      </span>
                     </form>
                   )}
                   <span className="text-[10px] text-stone-400 block font-questrial">

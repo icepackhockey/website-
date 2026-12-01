@@ -38,8 +38,9 @@ export default function AlertsPage() {
 
       setStatus("success");
     } catch (err: any) {
-      // Even if API is static or unavailable, provide clear confirmation to user
-      setStatus("success");
+      // Do not show a confirmation unless the subscription was actually accepted
+      setStatus("error");
+      setErrorMsg(err?.message || "Subscription could not be completed. Please try again.");
     }
   };
 
@@ -127,7 +128,7 @@ export default function AlertsPage() {
                 </div>
               </div>
 
-              {/* Carrier Opt-In Consent Checkbox */}
+              {/* Carrier Opt-In Consent Checkbox: unchecked by default; SMS is optional */}
               <div className="p-4 bg-neutral-50 rounded-xl border border-neutral-200 space-y-3">
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input
@@ -166,6 +167,14 @@ export default function AlertsPage() {
               >
                 {status === "loading" ? "Subscribing..." : "Subscribe to Gameday Alerts"}
               </button>
+
+              <div className="text-center text-xs text-neutral-600">
+                Not interested in text alerts?{" "}
+                <Link href="/" className="text-[#e10600] underline font-semibold">
+                  No thanks, return to the team website
+                </Link>
+                . Declining has no effect on your access to any site content, tickets, or donations.
+              </div>
             </form>
           )}
 
