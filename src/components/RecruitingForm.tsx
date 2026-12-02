@@ -24,7 +24,7 @@ export default function RecruitingForm() {
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
 
-  const set = (k: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+  const set = (k: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const toggleEnrollment = (opt: string) =>
@@ -62,138 +62,169 @@ export default function RecruitingForm() {
     }
   };
 
-  const inputClass =
-    "w-full max-w-[370px] border border-[#cccccc] rounded px-3 py-2 text-[#222222] focus:outline-none focus:ring-2 focus:ring-[#e10600]";
-  const textareaClass =
-    "w-full max-w-[560px] border border-[#cccccc] rounded px-3 py-2 text-[#222222] focus:outline-none focus:ring-2 focus:ring-[#e10600]";
-  const labelClass = "block font-semibold mb-1";
+  const label = "block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5";
+  const input =
+    "w-full px-3.5 py-2.5 rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-[#e10600] focus:ring-2 focus:ring-[#e10600]/20 text-sm text-[#222222]";
 
   if (done) {
     return (
-      <div className="max-w-[700px] mx-auto py-12">
-        <h2 className="font-heading text-3xl mb-4">THANK YOU</h2>
-        <p>Your recruiting information has been received. The Icepack staff will be in touch.</p>
+      <div className="bg-white border border-stone-200 rounded-2xl p-10 text-center shadow-sm">
+        <span className="text-[11px] font-bold uppercase tracking-widest text-[#e10600]">Received</span>
+        <h2 className="font-heading text-4xl text-[#222222] mt-2">THANK YOU</h2>
+        <p className="font-questrial text-sm text-[#555555] mt-3">
+          Your recruiting information has been received. The Icepack staff will be in touch.
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-[700px] mx-auto py-4">
-      <h2 className="font-heading text-3xl text-[#222222] mb-2">RECRUITING</h2>
-      <p className="mb-8 text-sm">
-        <span className="text-[#e10600]">*</span> Indicates required field
-      </p>
-
-      <form onSubmit={onSubmit} className="space-y-5">
-        <fieldset>
-          <legend className={labelClass}>
-            Name <span className="text-[#e10600]">*</span>
-          </legend>
-          <div className="flex gap-3 flex-wrap">
-            <input required aria-label="First name" placeholder="First" className={inputClass} value={form.first} onChange={set("first")} />
-            <input required aria-label="Last name" placeholder="Last" className={inputClass} value={form.last} onChange={set("last")} />
+    <div className="space-y-8">
+      {/* Hero */}
+      <div className="bg-gradient-to-br from-stone-900 via-[#1f1717] to-stone-900 border-2 border-[#e10600] rounded-2xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#e10600]/15 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16"></div>
+        <div className="relative z-10 space-y-3">
+          <div className="inline-flex items-center gap-2 bg-[#e10600] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+            <span>Join the Pack</span>
           </div>
-        </fieldset>
-
-        <div>
-          <label className={labelClass} htmlFor="email">
-            Email <span className="text-[#e10600]">*</span>
-          </label>
-          <input id="email" required type="email" className={inputClass} value={form.email} onChange={set("email")} />
+          <h2 className="font-heading text-3xl sm:text-5xl text-white leading-none">PLAYER RECRUITING</h2>
+          <p className="font-questrial text-sm sm:text-base text-stone-300 max-w-2xl leading-relaxed">
+            Interested in playing for NC State Icepack? Tell us about yourself and share your hockey profile. The coaching
+            staff and recruiting team review every submission.
+          </p>
         </div>
+      </div>
 
-        <div>
-          <label className={labelClass} htmlFor="phone">
-            Phone <span className="text-[#e10600]">*</span>
-          </label>
-          <input id="phone" required type="tel" className={inputClass} value={form.phone} onChange={set("phone")} />
-        </div>
-
-        <div>
-          <label className={labelClass} htmlFor="hsGradYear">
-            High School Graduation Year (In YYYY form) <span className="text-[#e10600]">*</span>
-          </label>
-          <input
-            id="hsGradYear"
-            required
-            inputMode="numeric"
-            pattern="\d{4}"
-            className={inputClass}
-            value={form.hsGradYear}
-            onChange={set("hsGradYear")}
-          />
-        </div>
-
-        <div>
-          <label className={labelClass} htmlFor="dob">
-            Date of Birth (MM/DD/YR) <span className="text-[#e10600]">*</span>
-          </label>
-          <input id="dob" required className={inputClass} value={form.dob} onChange={set("dob")} />
-        </div>
-
-        <fieldset>
-          <legend className={labelClass}>
-            Expected Enrollment Year <span className="text-[#e10600]">*</span>
-          </legend>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            {ENROLLMENT_OPTIONS.map((opt) => (
-              <label key={opt} className="inline-flex items-center gap-2">
-                <input type="checkbox" checked={form.enrollment.includes(opt)} onChange={() => toggleEnrollment(opt)} />
-                {opt}
-              </label>
-            ))}
+      <form onSubmit={onSubmit} className="bg-white border border-stone-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-8">
+        {/* Section: About you */}
+        <div className="space-y-4">
+          <div className="border-b-2 border-stone-100 pb-2 flex items-center justify-between">
+            <h3 className="font-heading text-2xl text-[#222222]">About You</h3>
+            <span className="text-xs text-stone-400 font-questrial">* Required</span>
           </div>
-        </fieldset>
-
-        <div>
-          <label className={labelClass} htmlFor="major">
-            Intended Major <span className="text-[#e10600]">*</span>
-          </label>
-          <input id="major" required className={inputClass} value={form.major} onChange={set("major")} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+            <div>
+              <label className={label} htmlFor="first">First Name *</label>
+              <input id="first" required className={input} value={form.first} onChange={set("first")} />
+            </div>
+            <div>
+              <label className={label} htmlFor="last">Last Name *</label>
+              <input id="last" required className={input} value={form.last} onChange={set("last")} />
+            </div>
+            <div>
+              <label className={label} htmlFor="email">Email *</label>
+              <input id="email" required type="email" className={input} value={form.email} onChange={set("email")} />
+            </div>
+            <div>
+              <label className={label} htmlFor="phone">Phone *</label>
+              <input id="phone" required type="tel" className={input} value={form.phone} onChange={set("phone")} />
+            </div>
+            <div>
+              <label className={label} htmlFor="dob">Date of Birth (MM/DD/YYYY) *</label>
+              <input id="dob" required className={input} value={form.dob} onChange={set("dob")} />
+            </div>
+            <div>
+              <label className={label} htmlFor="hsGradYear">High School Graduation Year *</label>
+              <input
+                id="hsGradYear"
+                required
+                inputMode="numeric"
+                pattern="\d{4}"
+                placeholder="YYYY"
+                className={input}
+                value={form.hsGradYear}
+                onChange={set("hsGradYear")}
+              />
+            </div>
+          </div>
         </div>
 
-        <div>
-          <label className={labelClass} htmlFor="status">
-            Interested, Applied, or Accepted? <span className="text-[#e10600]">*</span>
-          </label>
-          <input id="status" required className={inputClass} value={form.status} onChange={set("status")} />
+        {/* Section: Plans */}
+        <div className="space-y-4">
+          <div className="border-b-2 border-stone-100 pb-2">
+            <h3 className="font-heading text-2xl text-[#222222]">Your Plans</h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+            <div>
+              <label className={label} htmlFor="major">Intended Major *</label>
+              <input id="major" required className={input} value={form.major} onChange={set("major")} />
+            </div>
+            <div>
+              <label className={label} htmlFor="status">Interested, Applied, or Accepted? *</label>
+              <select id="status" required className={input} value={form.status} onChange={set("status")}>
+                <option value="">Select one</option>
+                <option value="Interested">Interested</option>
+                <option value="Applied">Applied</option>
+                <option value="Accepted">Accepted</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <span className={label}>Expected Enrollment Year *</span>
+            <div className="flex flex-wrap gap-2">
+              {ENROLLMENT_OPTIONS.map((opt) => {
+                const on = form.enrollment.includes(opt);
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => toggleEnrollment(opt)}
+                    className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition ${
+                      on
+                        ? "bg-[#e10600] border-[#e10600] text-white"
+                        : "bg-white border-stone-300 text-stone-700 hover:border-[#e10600]"
+                    }`}
+                  >
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
-        <div>
-          <label className={labelClass} htmlFor="profileLinks">
-            Elite Prospects profile and any other links <span className="text-[#e10600]">*</span>
-          </label>
-          <textarea
-            id="profileLinks"
-            required
-            rows={4}
-            placeholder="Elite Prospects profile URL, plus any other links (highlights, stats pages, etc.)"
-            className={textareaClass}
-            value={form.profileLinks}
-            onChange={set("profileLinks")}
-          />
-        </div>
-
-        <div>
-          <label className={labelClass} htmlFor="comments">
-            Additional Comments
-          </label>
-          <textarea id="comments" rows={5} className={textareaClass} value={form.comments} onChange={set("comments")} />
+        {/* Section: Profile & links */}
+        <div className="space-y-4">
+          <div className="border-b-2 border-stone-100 pb-2">
+            <h3 className="font-heading text-2xl text-[#222222]">Your Profile</h3>
+          </div>
+          <div>
+            <label className={label} htmlFor="profileLinks">Elite Prospects Profile and Other Links *</label>
+            <textarea
+              id="profileLinks"
+              required
+              rows={3}
+              placeholder="Elite Prospects URL, plus highlights or stats links"
+              className={input}
+              value={form.profileLinks}
+              onChange={set("profileLinks")}
+            />
+          </div>
+          <div>
+            <label className={label} htmlFor="comments">Additional Comments</label>
+            <textarea id="comments" rows={4} className={input} value={form.comments} onChange={set("comments")} />
+          </div>
         </div>
 
         {error && (
-          <p role="alert" className="text-[#e10600] font-semibold">
+          <p role="alert" className="text-[#e10600] font-semibold text-sm">
             {error}
           </p>
         )}
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="bg-[#e10600] text-white font-semibold px-6 py-3 rounded disabled:opacity-60"
-        >
-          {submitting ? "Submitting..." : "Submit"}
-        </button>
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <p className="font-questrial text-xs text-stone-500">
+            Submissions go directly to the coaching staff and recruiting team.
+          </p>
+          <button
+            type="submit"
+            disabled={submitting}
+            className="bg-[#e10600] hover:bg-[#c40500] text-white font-heading text-lg uppercase tracking-wider px-8 py-3 rounded-lg shadow-sm transition disabled:opacity-60"
+          >
+            {submitting ? "Submitting..." : "Submit"}
+          </button>
+        </div>
       </form>
     </div>
   );
