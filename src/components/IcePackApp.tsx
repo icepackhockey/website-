@@ -5460,7 +5460,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                 Contributions to the Ice Hockey Club at NC State, Inc. are tax-deductible to the full extent of the law. In accordance with IRS regulations, the tax-deductible portion of your contribution is limited to the excess of your gift over the fair market value of any goods or services received. Donors may choose to decline donor perks at checkout for a 100% tax-deductible contribution.
               </p>
               <p className="leading-relaxed text-[11px] text-[#666666]">
-                Official Mailing Address: 2611 Cates Avenue, Room 1000, Raleigh, NC 27695-8111. For corporate match forms, stock gifts, or donor advised fund (DAF) distributions, please contact <a href="mailto:Admin@icepackhockey.com" className="text-[#e10600] font-bold hover:underline">Admin@icepackhockey.com</a>.
+                Official Mailing Address: 2610 Cates Avenue 4210, Raleigh, NC 27695-7295. For corporate match forms, stock gifts, or donor advised fund (DAF) distributions, please contact <a href="mailto:Admin@icepackhockey.com" className="text-[#e10600] font-bold hover:underline">Admin@icepackhockey.com</a>.
               </p>
             </div>
           </div>
@@ -5984,7 +5984,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                     <div className="p-4 bg-white border border-[#e5e5e5] rounded-lg text-xs space-y-1.5">
                       <div><strong className="text-[#222222]">Business Dev & Alumni:</strong> Brent Plunkett · <a href="mailto:bizdev@icepackhockey.com" className="text-[#e10600] hover:underline">bizdev@icepackhockey.com</a></div>
                       <div><strong className="text-[#222222]">Home Competition Rink:</strong> Lane Arena @ Wake Competition Center</div>
-                      <div><strong className="text-[#222222]">Mailing Address:</strong> 2611 Cates Ave, Room 1000, Raleigh, NC 27695-8111</div>
+                      <div><strong className="text-[#222222]">Mailing Address:</strong> 2610 Cates Avenue 4210, Raleigh, NC 27695-7295</div>
                     </div>
                   </div>
                 </div>
@@ -6400,6 +6400,10 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
               of NC State Athletics.
             </p>
             <span className="text-xs text-white/60 font-mono">EIN: 46-4129861</span>
+            <span className="text-xs text-white/60 font-questrial leading-relaxed">
+              Mailing Address: 2610 Cates Avenue 4210<br />
+              Raleigh, NC 27695-7295
+            </span>
           </div>
 
           {/* Col 2: Quick Links */}
