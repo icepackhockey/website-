@@ -3468,38 +3468,6 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                       </div>
                     </div>
 
-                    {/* PURE HOCKEY */}
-                    <div className="border border-stone-200 rounded-xl p-5 bg-stone-50 flex flex-col justify-between">
-                      <div>
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-800">
-                          Full Equipment Retail
-                        </span>
-                        <h4 className="font-heading text-xl text-[#222222] mt-2">
-                          PURE HOCKEY - MORRISVILLE
-                        </h4>
-                        <p className="text-xs text-[#555555] font-mono mt-1">
-                          2108 Village Market Place<br />
-                          Morrisville, NC 27560
-                        </p>
-                        <p className="text-xs font-bold text-[#222222] mt-1">
-                          +1 (919) 481-4475
-                        </p>
-                        <p className="font-questrial text-xs text-[#666666] mt-3 leading-relaxed">
-                          A premier nationwide retailer of hockey equipment located roughly three miles away from Wake Competition Center, carrying full gear lines, protective padding, and sticks.
-                        </p>
-                      </div>
-                      <div className="mt-4 pt-3 border-t border-stone-200">
-                        <a
-                          href="https://www.purehockey.com"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs font-bold text-[#e10600] hover:underline"
-                        >
-                          Visit purehockey.com →
-                        </a>
-                      </div>
-                    </div>
-
                     {/* PRIMO X HOCKEY */}
                     <div className="border border-stone-200 rounded-xl p-5 bg-stone-50 flex flex-col justify-between">
                       <div>
