@@ -3177,6 +3177,11 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                           <div className="flex flex-col">
                             <span className="text-[11px] font-bold text-[#e10600] uppercase tracking-wider">{m.role}</span>
                             <h4 className="font-heading text-xl text-[#222222] leading-tight">{m.name}</h4>
+                            {(m as any).email && (
+                              <a href={`mailto:${(m as any).email}`} className="font-questrial text-xs text-[#e10600] hover:underline break-all mt-1">
+                                {(m as any).email}
+                              </a>
+                            )}
                           </div>
                         </div>
                       ))}
