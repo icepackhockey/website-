@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
-// Forwards recruiting interest submissions to a Google Sheet via Apps Script.
-// Env: RECRUITING_SHEET_URL, RECRUITING_SHEET_SECRET (never commit values).
-// Fails closed: never reports success unless the record was saved.
+// Sends recruiting interest submissions by email via a Google Apps Script mailer.
+// Env: RECRUITING_MAILER_URL, RECRUITING_MAILER_SECRET (never commit values).
+// Fails closed: never reports success unless the mailer accepted the message.
 
 const FIELD_LIMITS: Record<string, number> = {
   first: 100,
@@ -12,7 +12,12 @@ const FIELD_LIMITS: Record<string, number> = {
   hsGradYear: 4,
   dob: 20,
   status: 200,
-  positions: 2000,
+  major: 200,
+  profileLinks: 2000,
+};
+
+const OPTIONAL_FIELD_LIMITS: Record<string, number> = {
+  comments: 3000,
 };
 
 export async function POST(req: NextRequest) {
@@ -25,6 +30,9 @@ export async function POST(req: NextRequest) {
       if (!clean[key]) {
         return NextResponse.json({ error: "Please complete all required fields." }, { status: 400 });
       }
+    }
+    for (const [key, max] of Object.entries(OPTIONAL_FIELD_LIMITS)) {
+      clean[key] = typeof body[key] === "string" ? body[key].trim().slice(0, max) : "";
     }
     if (!/^\S+@\S+\.\S+$/.test(clean.email)) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
@@ -43,37 +51,33 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Please select at least one expected enrollment year." }, { status: 400 });
     }
 
-    const sheetUrl = process.env.RECRUITING_SHEET_URL;
-    const sheetSecret = process.env.RECRUITING_SHEET_SECRET;
-    if (!sheetUrl || !sheetSecret) {
-      console.error("Recruiting storage is not configured (RECRUITING_SHEET_URL / RECRUITING_SHEET_SECRET).");
+    const mailerUrl = process.env.RECRUITING_MAILER_URL;
+    const mailerSecret = process.env.RECRUITING_MAILER_SECRET;
+    if (!mailerUrl || !mailerSecret) {
+      console.error("Recruiting mailer is not configured (RECRUITING_MAILER_URL / RECRUITING_MAILER_SECRET).");
       return NextResponse.json(
         { error: "Submissions are temporarily unavailable. Please try again later." },
         { status: 503 }
       );
     }
 
-    const forwardedFor = req.headers.get("x-forwarded-for") || "";
-    const ip = forwardedFor.split(",")[0].trim();
-
-    const res = await fetch(sheetUrl, {
+    const res = await fetch(mailerUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
-        secret: sheetSecret,
+        secret: mailerSecret,
         form: "recruiting",
         ...clean,
         phone: phoneDigits,
         enrollment: enrollment.join(", "),
-        ip,
-        user_agent: (req.headers.get("user-agent") || "").slice(0, 300),
+        submitted_utc: new Date().toISOString(),
       }),
       redirect: "follow",
     });
 
     const data = await res.json().catch(() => ({ ok: false }));
     if (!res.ok || !data.ok) {
-      console.error("Recruiting sheet write failed:", data?.error || res.status);
+      console.error("Recruiting mailer failed:", data?.error || res.status);
       return NextResponse.json(
         { error: "Submission could not be completed. Please try again later." },
         { status: 502 }

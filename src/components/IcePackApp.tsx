@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import scheduleData from "../data/schedule.json";
 import rosterData from "../data/roster.json";
 import staffData from "../data/staff.json";
+import RecruitingForm from "@/components/RecruitingForm";
 import newsData from "../data/news.json";
 import standingsData from "../data/standings.json";
 import sponsorsData from "../data/sponsors.json";
@@ -534,6 +535,19 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                     }`}
                   >
                     Alumni Reconnect
+                  </button>
+                  <button
+                    onClick={() => {
+                      setActiveTab("team");
+                      setRosterTab("recruiting");
+                      setTeamDropdownOpen(false);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className={`w-full text-left px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-[#e10600] text-white transition border-t border-white/10 ${
+                      activeTab === "team" && rosterTab === "recruiting" ? "bg-[#e10600]" : ""
+                    }`}
+                  >
+                    Recruiting
                   </button>
                 </div>
               )}
@@ -3056,6 +3070,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                   { id: "board", label: "Advisory Board" },
                   { id: "facilities", label: "Facilities & Arena" },
                   { id: "alumni", label: "Alumni Reconnect" },
+                  { id: "recruiting", label: "Recruiting" },
                 ].map((t) => (
                   <button
                     key={t.id}
@@ -3522,6 +3537,8 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
             )}
 
             {/* Alumni Reconnect View */}
+            {rosterTab === "recruiting" && <RecruitingForm />}
+
             {rosterTab === "alumni" && (
               <div className="space-y-8">
                 {/* Hero / Welcome Banner */}
