@@ -810,6 +810,19 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
                 >
                   Alumni Reconnect Form
                 </button>
+                <button
+                  onClick={() => {
+                    setActiveTab("team");
+                    setRosterTab("recruiting");
+                    setMobileMenuOpen(false);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className={`col-span-2 text-center py-2 px-1 rounded text-xs font-bold uppercase tracking-wider transition ${
+                    activeTab === "team" && rosterTab === "recruiting" ? "bg-[#222222] text-white" : "text-white hover:bg-white/15"
+                  }`}
+                >
+                  Recruiting
+                </button>
               </div>
             </div>
 
