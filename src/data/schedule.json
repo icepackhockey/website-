@@ -60,7 +60,8 @@
     "opponent_logo": "/teams/davenport.png",
     "opponent_url": "https://dupanthers.com/sports/mens-ice-hockey",
     "game_id": 31971,
-    "boxscore_url": "https://www.achahockey.org/stats/game-center/31971"
+    "boxscore_url": "https://www.achahockey.org/stats/game-center/31971",
+    "tickets_tba": true
   },
   {
     "id": 4,
@@ -81,7 +82,8 @@
     "opponent_logo": "/teams/iup.png",
     "opponent_url": "https://www.iupmenshockey.com/",
     "game_id": 31974,
-    "boxscore_url": "https://www.achahockey.org/stats/game-center/31974"
+    "boxscore_url": "https://www.achahockey.org/stats/game-center/31974",
+    "tickets_tba": true
   },
   {
     "id": 5,
@@ -675,6 +677,7 @@
     "broadcast": "",
     "map_url": "https://www.google.com/maps/search/?api=1&query=Centene%20Community%20Ice%20Center%2C%20St.%20Louis%2C%20MO",
     "opponent_logo": "/teams/acha.png",
-    "opponent_url": "https://www.achahockey.org/"
+    "opponent_url": "https://www.achahockey.org/",
+    "tickets_tba": true
   }
 ]
