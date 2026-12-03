@@ -1046,7 +1046,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 <a
-                  href="https://icepackhockey.ticketsauce.com/"
+                  href="https://mlb.tickets.com/?agency=MILB_MPV&orgid=57709&eventid=12844&_gl=1*kbkq9v*_gcl_au*MTE0Mjg4NjcxNC4xNzk2MjYzMjY4*_ga*MTQ2NDE1OTEyNy4xNzk2MjYzMjcx*_ga_PT3SS2WGER*czE3OTYyNjMyNjgkbzEkZzAkdDE3OTYyNjMyNjgkajYwJGwwJGgw#/event/E12844/seatmap/?minPrice=19.9&maxPrice=61.04&quantity=1&sort=price_desc&ada=false&seatSelection=true&onlyCoupon=true&onlyVoucher=false"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[10px] px-2.5 py-1 rounded font-bold uppercase transition bg-[#e10600] hover:bg-[#c40500] text-white shadow cursor-pointer leading-tight"
@@ -1659,7 +1659,7 @@ export default function IcePackApp({ initialTab = "home", initialSubTab = "playe
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-white/20">
                     <a
-                      href="https://icepackhockey.ticketsauce.com/"
+                      href="https://mlb.tickets.com/?agency=MILB_MPV&orgid=57709&eventid=12844&_gl=1*kbkq9v*_gcl_au*MTE0Mjg4NjcxNC4xNzk2MjYzMjY4*_ga*MTQ2NDE1OTEyNy4xNzk2MjYzMjcx*_ga_PT3SS2WGER*czE3OTYyNjMyNjgkbzEkZzAkdDE3OTYyNjMyNjgkajYwJGwwJGgw#/event/E12844/seatmap/?minPrice=19.9&maxPrice=61.04&quantity=1&sort=price_desc&ada=false&seatSelection=true&onlyCoupon=true&onlyVoucher=false"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="py-2.5 px-4 bg-white text-[#e10600] hover:bg-[#222222] hover:text-white font-heading text-base tracking-wider uppercase text-center rounded shadow transition cursor-pointer flex items-center justify-center gap-2"
