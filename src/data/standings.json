@@ -20,18 +20,18 @@
       "team": "Kentucky",
       "gp": 20,
       "record": "16\u20134\u20130\u20130",
-      "gf": 98,
-      "ga": 55,
+      "gf": 103,
+      "ga": 57,
       "points": 32,
       "is_home": false
     },
     {
       "rank": 2,
       "team": "Louisville",
-      "gp": 25,
-      "record": "12\u201313\u20130\u20130",
-      "gf": 108,
-      "ga": 94,
+      "gp": 26,
+      "record": "12\u201314\u20130\u20130",
+      "gf": 117,
+      "ga": 104,
       "points": 24,
       "is_home": false
     },
@@ -40,8 +40,8 @@
       "team": "Alabama",
       "gp": 17,
       "record": "11\u20136\u20130\u20130",
-      "gf": 82,
-      "ga": 71,
+      "gf": 84,
+      "ga": 76,
       "points": 22,
       "is_home": false
     },
@@ -68,11 +68,11 @@
     {
       "rank": 6,
       "team": "Cincinnati",
-      "gp": 18,
-      "record": "5\u201312\u20130\u20131",
-      "gf": 56,
-      "ga": 103,
-      "points": 11,
+      "gp": 19,
+      "record": "6\u201312\u20130\u20131",
+      "gf": 66,
+      "ga": 112,
+      "points": 13,
       "is_home": false
     }
   ],
