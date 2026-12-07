@@ -173,6 +173,11 @@ export default function RecruitingForm() {
               <label className={label} htmlFor="major">Intended Major *</label>
               <input id="major" required className={input} value={form.major} onChange={set("major")} />
             </div>
+            <div className="sm:col-span-2 bg-stone-50 border-l-4 border-[#e10600] rounded-lg p-4">
+              <p className="font-questrial text-sm text-stone-700 leading-relaxed">
+                If you took even 1 credit hour after HS graduation, NC State will view you as a transfer student, with no exceptions.  The requirements to complete core classes prior to applying become very important.  This helps you and us understand how you fit within the university&apos;s acceptance metrics.
+              </p>
+            </div>
             <div>
               <label className={label} htmlFor="status">Interested, Applied, or Accepted? *</label>
               <select id="status" required className={input} value={form.status} onChange={set("status")}>
