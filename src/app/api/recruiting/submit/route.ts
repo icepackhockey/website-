@@ -13,10 +13,14 @@ const FIELD_LIMITS: Record<string, number> = {
   dob: 20,
   status: 200,
   major: 200,
+  classification: 20,
   profileLinks: 2000,
 };
 
 const OPTIONAL_FIELD_LIMITS: Record<string, number> = {
+  actSat: 100,
+  gpaWeighted: 20,
+  gpaUnweighted: 20,
   comments: 3000,
 };
 

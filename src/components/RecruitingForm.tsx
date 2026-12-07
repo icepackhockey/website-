@@ -11,6 +11,10 @@ const EMPTY = {
   phone: "",
   hsGradYear: "",
   dob: "",
+  actSat: "",
+  gpaWeighted: "",
+  gpaUnweighted: "",
+  classification: "",
   enrollment: [] as string[],
   status: "",
   major: "",
@@ -136,6 +140,18 @@ export default function RecruitingForm() {
                 onChange={set("hsGradYear")}
               />
             </div>
+            <div>
+              <label className={label} htmlFor="actSat">What is your ACT/SAT?</label>
+              <input id="actSat" className={input} value={form.actSat} onChange={set("actSat")} />
+            </div>
+            <div>
+              <label className={label} htmlFor="gpaWeighted">Weighted GPA</label>
+              <input id="gpaWeighted" className={input} value={form.gpaWeighted} onChange={set("gpaWeighted")} />
+            </div>
+            <div>
+              <label className={label} htmlFor="gpaUnweighted">Unweighted GPA</label>
+              <input id="gpaUnweighted" className={input} value={form.gpaUnweighted} onChange={set("gpaUnweighted")} />
+            </div>
           </div>
         </div>
 
@@ -145,6 +161,14 @@ export default function RecruitingForm() {
             <h3 className="font-heading text-2xl text-[#222222]">Your Plans</h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+            <div>
+              <label className={label} htmlFor="classification">Freshman or Transfer? *</label>
+              <select id="classification" required className={input} value={form.classification} onChange={set("classification")}>
+                <option value="">Select one</option>
+                <option value="Freshman">Freshman</option>
+                <option value="Transfer">Transfer</option>
+              </select>
+            </div>
             <div>
               <label className={label} htmlFor="major">Intended Major *</label>
               <input id="major" required className={input} value={form.major} onChange={set("major")} />
