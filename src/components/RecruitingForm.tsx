@@ -12,8 +12,7 @@ const EMPTY = {
   hsGradYear: "",
   dob: "",
   actSat: "",
-  gpaWeighted: "",
-  gpaUnweighted: "",
+  gpa: "",
   classification: "",
   enrollment: [] as string[],
   status: "",
@@ -145,12 +144,8 @@ export default function RecruitingForm() {
               <input id="actSat" className={input} value={form.actSat} onChange={set("actSat")} />
             </div>
             <div>
-              <label className={label} htmlFor="gpaWeighted">Weighted GPA</label>
-              <input id="gpaWeighted" className={input} value={form.gpaWeighted} onChange={set("gpaWeighted")} />
-            </div>
-            <div>
-              <label className={label} htmlFor="gpaUnweighted">Unweighted GPA</label>
-              <input id="gpaUnweighted" className={input} value={form.gpaUnweighted} onChange={set("gpaUnweighted")} />
+              <label className={label} htmlFor="gpa">Weighted / Unweighted GPA</label>
+              <input id="gpa" className={input} value={form.gpa} onChange={set("gpa")} />
             </div>
           </div>
         </div>

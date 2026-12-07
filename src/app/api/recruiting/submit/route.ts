@@ -19,8 +19,7 @@ const FIELD_LIMITS: Record<string, number> = {
 
 const OPTIONAL_FIELD_LIMITS: Record<string, number> = {
   actSat: 100,
-  gpaWeighted: 20,
-  gpaUnweighted: 20,
+  gpa: 40,
   comments: 3000,
 };
 
