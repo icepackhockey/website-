@@ -4,15 +4,15 @@
   "last_updated": "December 09, 2026",
   "national_ranking": {
     "current_rank": 45,
-    "previous_rank": 37,
-    "movement": "-8",
-    "computer_average": "44.0",
+    "previous_rank": 45,
+    "movement": "0",
+    "computer_average": "44.5",
     "total_teams": 81,
     "poll_date": "December 09, 2026",
-    "pdf_current": "/polls/2627computer-average-2026-11-22.pdf",
-    "pdf_previous": "/polls/2627computer-average-2026-11-15.pdf",
-    "pdf_nov_8": "/polls/2627computer-average-2026-11-22.pdf",
-    "pdf_nov_1": "/polls/2627computer-average-2026-11-15.pdf"
+    "pdf_current": "/polls/2627computer-average-2026-12-06.pdf",
+    "pdf_previous": "/polls/2627computer-average-2026-11-22.pdf",
+    "pdf_nov_8": "/polls/2627computer-average-2026-12-06.pdf",
+    "pdf_nov_1": "/polls/2627computer-average-2026-11-22.pdf"
   },
   "teams": [
     {
