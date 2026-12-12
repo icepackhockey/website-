@@ -37,6 +37,16 @@
     },
     {
       "rank": 3,
+      "team": "NC State",
+      "gp": 20,
+      "record": "10\u20137\u20133\u20130",
+      "gf": 85,
+      "ga": 80,
+      "points": 23,
+      "is_home": true
+    },
+    {
+      "rank": 4,
       "team": "Alabama",
       "gp": 19,
       "record": "11\u20138\u20130\u20130",
@@ -46,23 +56,13 @@
       "is_home": false
     },
     {
-      "rank": 4,
-      "team": "NC State",
-      "gp": 19,
-      "record": "9\u20137\u20133\u20130",
-      "gf": 79,
-      "ga": 79,
-      "points": 21,
-      "is_home": true
-    },
-    {
       "rank": 5,
       "team": "UNC Chapel Hill",
-      "gp": 19,
-      "record": "9\u20139\u20130\u20131",
-      "gf": 78,
-      "ga": 84,
-      "points": 19,
+      "gp": 20,
+      "record": "10\u20139\u20130\u20131",
+      "gf": 84,
+      "ga": 86,
+      "points": 21,
       "is_home": false
     },
     {
