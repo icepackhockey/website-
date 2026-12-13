@@ -18,25 +18,35 @@
     {
       "rank": 1,
       "team": "Kentucky",
-      "gp": 22,
-      "record": "18\u20134\u20130\u20130",
-      "gf": 109,
-      "ga": 60,
-      "points": 36,
+      "gp": 23,
+      "record": "19\u20134\u20130\u20130",
+      "gf": 113,
+      "ga": 62,
+      "points": 38,
       "is_home": false
     },
     {
       "rank": 2,
       "team": "Louisville",
-      "gp": 27,
-      "record": "12\u201314\u20130\u20131",
-      "gf": 117,
-      "ga": 105,
+      "gp": 28,
+      "record": "12\u201315\u20130\u20131",
+      "gf": 120,
+      "ga": 110,
       "points": 25,
       "is_home": false
     },
     {
       "rank": 3,
+      "team": "Alabama",
+      "gp": 20,
+      "record": "12\u20138\u20130\u20130",
+      "gf": 91,
+      "ga": 85,
+      "points": 24,
+      "is_home": false
+    },
+    {
+      "rank": 4,
       "team": "NC State",
       "gp": 20,
       "record": "10\u20137\u20133\u20130",
@@ -44,16 +54,6 @@
       "ga": 80,
       "points": 23,
       "is_home": true
-    },
-    {
-      "rank": 4,
-      "team": "Alabama",
-      "gp": 19,
-      "record": "11\u20138\u20130\u20130",
-      "gf": 86,
-      "ga": 82,
-      "points": 22,
-      "is_home": false
     },
     {
       "rank": 5,
